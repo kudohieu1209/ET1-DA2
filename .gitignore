@@ -46,3 +46,21 @@ $RECYCLE.BIN/
 !.vscode/c_cpp_properties.json
 !.vscode/launch.json
 !.vscode/tasks.json
+
+# ==========================================
+# Node modules
+# ==========================================
+node_modules/
+
+# ==========================================
+# LaTeX build artifacts
+# ==========================================
+*.aux
+*.lof
+*.lot
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
