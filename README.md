@@ -1,7 +1,12 @@
-# Hệ Thống Giám Sát Nhiệt Độ & Cảnh Báo Ngưỡng (ATmega16 + DHT11)
+# Hệ Thống Đo Nhiệt Độ, Độ Ẩm & Cảnh Báo Ngưỡng (ATmega16 + DHT11)
+
+> **Trạng thái:** đã bảo vệ, hoàn thành trong học kỳ 2026.1.
+> Báo cáo và slide: [`docs/report/`](docs/report/).
+>
+> Phụ lục A của báo cáo lấy mã trực tiếp từ `src/tempsen.c`, nên sửa file này rồi build lại PDF sẽ đổi nội dung báo cáo.
 
 Dự án Đồ án 2 - Đại học Bách Khoa Hà Nội (HUST).  
-Ứng dụng vi điều khiển **ATmega16** thu thập dữ liệu nhiệt độ và độ ẩm từ cảm biến **DHT11**, hiển thị trực quan lên màn hình **LCD 16x2** và kích hoạt cảnh báo thông qua dàn LED khi nhiệt độ vượt ngưỡng an toàn.
+Ứng dụng vi điều khiển **ATmega16** thu thập dữ liệu nhiệt độ và độ ẩm từ cảm biến **DHT11**, hiển thị trực quan lên màn hình **LCD 16x2** và kích hoạt cảnh báo thông qua dàn LED khi nhiệt độ hoặc độ ẩm vượt ngưỡng cài đặt.
 
 ---
 
@@ -26,9 +31,10 @@ Dự án Đồ án 2 - Đại học Bách Khoa Hà Nội (HUST).
 ├── .vscode/               # Cấu hình IntelliSense C/C++ cho VS Code
 │   ├── c_cpp_properties.json
 │   └── settings.json
-├── ref/                   # Tài liệu kỹ thuật, sơ đồ kit và chân MCU
-│   ├── atmega_sodo.png
-│   └── So do mach Kit.docx
+├── docs/
+│   ├── ref/               # Tài liệu kỹ thuật, sơ đồ kit và chân MCU
+│   ├── report/            # Báo cáo PDF, slide bảo vệ, nguồn LaTeX
+│   └── troubleshooting.md # Ghi chú xử lý lỗi
 ├── src/                   # Mã nguồn C và Makefile
 │   ├── hunget_lcd.h       # Thư viện giao tiếp LCD 16x2 chế độ 4-bit (chuẩn Kit BK)
 │   ├── tempsen.c          # Chương trình chính (DHT11, xử lý logic, LCD, LED)
@@ -126,8 +132,8 @@ Dự án cấu hình sử dụng dao động nội tần số **8.0 MHz** (Calib
 ### Cách 2: Nạp code bằng phần mềm ProgISP
 
 1. Cắm mạch nạp USBasp vào máy tính (đảm bảo đã cài đặt driver trong thư mục `tools/progisp/win-driver`).
-2. Mở file [tools/progisp/progisp.exe](file:///D:/Vibe/HUST/2026.1/DA2/tools/progisp/progisp.exe).
+2. Mở file [tools/progisp/progisp.exe](tools/progisp/progisp.exe).
 3. Tại ô **Select Chip**, chọn: `ATMEGA16`.
-4. Nhấn **Load Flash** và trỏ đến file [src/tempsen.hex](file:///D:/Vibe/HUST/2026.1/DA2/src/tempsen.hex).
+4. Nhấn **Load Flash** và trỏ đến file `src/tempsen.hex` (tạo bằng `make`).
 5. Tích chọn các mục cần nạp (như *Program Flash*, *Verify Flash*).
 6. Nhấn nút **Auto** để bắt đầu nạp chương trình vào vi điều khiển.
